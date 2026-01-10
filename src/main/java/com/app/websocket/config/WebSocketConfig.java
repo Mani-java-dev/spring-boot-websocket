@@ -13,10 +13,17 @@ import javax.xml.crypto.Data;
 @EnableWebSocket
 public class WebSocketConfig implements WebSocketConfigurer {
 
+
+    private DataWebSocketHandler webSocketHandler;
+
+    public WebSocketConfig(DataWebSocketHandler webSocketHandler){
+        this.webSocketHandler=webSocketHandler;
+    }
+
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
 
-        registry.addHandler(new DataWebSocketHandler(), "/ws/chat")
+        registry.addHandler(webSocketHandler, "/ws/chat")
                 .setAllowedOrigins("*");
 
     }

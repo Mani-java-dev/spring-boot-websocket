@@ -1,0 +1,6 @@
+version: "3"
+services:
+  websocket:
+    image: maja:v1
+    ports:
+      - "6666:8080"
